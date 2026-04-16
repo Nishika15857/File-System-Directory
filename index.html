@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File System Directory Simulation using Binary Tree</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-folder-tree"></i> FS Sim</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#demo">Demo</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+        <div class="bg-shape shape-1"></div>
+        <div class="bg-shape shape-2"></div>
+        <div class="hero-content">
+            <div class="badge">Advanced Data Structures</div>
+            <h1 class="title">File System Directory Simulation</h1>
+            <h2 class="subtitle">Efficient Folder Management using Binary Trees</h2>
+            <p class="tagline">Insert • Organize • Traverse • Visualize</p>
+            <div class="hero-opts">
+                <a href="#demo" class="btn btn-glow"><i class="fas fa-rocket"></i> Try Demo</a>
+                <a href="#workflow" class="btn btn-outline"><i class="fas fa-eye"></i> View Working</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="about-sec glass-container">
+        <h2><i class="fas fa-info-circle text-primary"></i> Understanding the Core</h2>
+        <div class="cards-grid">
+            <div class="glass-card">
+                <h3><i class="fas fa-folder-open"></i> What is it?</h3>
+                <p>A file system directory organizes files in a structured manner to facilitate simple retrieval. This simulation explicitly employs a Binary Tree structure to emulate efficient nested folder creation.</p>
+            </div>
+            <div class="glass-card">
+                <h3><i class="fas fa-sitemap"></i> How it Works</h3>
+                <p>Each directory acts as a 'node' inside the binary tree. Subdirectories are systematically added as left or right children, ensuring a hierarchical order mirroring real Operating Systems.</p>
+            </div>
+            <div class="glass-card">
+                <h3><i class="fas fa-route"></i> Why Traversal?</h3>
+                <p>Traversals enable us to list all files, search directories linearly, and analyze folder depth recursively—fundamentally vital for disk spatial analyzers and indexed search features.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-sec">
+        <h2>🔥 Core Features</h2>
+        <div class="feature-grid">
+            <div class="feat-item"><i class="fas fa-folder-plus feat-icon"></i><p>Add Directories (Nodes)</p></div>
+            <div class="feat-item"><i class="fas fa-network-wired feat-icon"></i><p>Insert Sub-directories</p></div>
+            <div class="feat-item"><i class="fas fa-project-diagram feat-icon"></i><p>Pre/In/Post Traversal</p></div>
+            <div class="feat-item"><i class="fas fa-tree feat-icon"></i><p>Visual Target Structure</p></div>
+            <div class="feat-item"><i class="fas fa-trash-alt feat-icon text-danger"></i><p>Delete Directory Options</p></div>
+        </div>
+    </section>
+
+    <!-- Workflow Section -->
+    <section id="workflow" class="workflow-sec glass-container">
+        <h2><i class="fas fa-stream text-primary"></i> Execution Flow</h2>
+        <div class="timeline">
+            <div class="step">1. Insert Folder</div>
+            <i class="fas fa-chevron-right text-accent"></i>
+            <div class="step">2. Build Tree</div>
+            <i class="fas fa-chevron-right text-accent"></i>
+            <div class="step">3. Choose Traversal</div>
+            <i class="fas fa-chevron-right text-accent"></i>
+            <div class="step">4. Live Data Output</div>
+        </div>
+    </section>
+
+    <!-- Demo Section (Interactive App) -->
+    <section id="demo" class="demo-sec">
+        <h2 class="demo-title">🔥 Live Interactive Demo</h2>
+        <div class="demo-container">
+            
+            <div class="controls-panel glass-panel">
+                <h3><i class="fas fa-terminal"></i> Controller Engine</h3>
+                <div class="input-group">
+                    <input type="text" id="folder-name" placeholder="Target Folder Name (e.g. build)">
+                    <input type="text" id="parent-name" placeholder="Parent Folder (Optional)">
+                </div>
+                <div class="btn-group">
+                    <button class="action-btn insert-btn" onclick="app.insertFolder()"><i class="fas fa-plus"></i> Insert Folder</button>
+                    <button class="action-btn delete-btn" onclick="app.deleteFolder()"><i class="fas fa-trash"></i> Delete Folder</button>
+                </div>
+                <hr class="divider">
+                <div class="btn-group traverse-group">
+                    <button class="action-btn traverse-btn" onclick="app.traverse('pre')">Pre-order</button>
+                    <button class="action-btn traverse-btn" onclick="app.traverse('in')">In-order</button>
+                    <button class="action-btn traverse-btn" onclick="app.traverse('post')">Post-order</button>
+                </div>
+                <div class="console-output">
+                    <div class="output-header"><i class="fas fa-circle text-danger"></i> <i class="fas fa-circle text-warning"></i> <i class="fas fa-circle text-success"></i> Terminal Logs</div>
+                    <div id="output-text" class="output-content">>> System initialized representing Binary Sub-directories.</div>
+                </div>
+            </div>
+
+            <div class="visualization-panel glass-panel">
+                <h3><i class="fas fa-project-diagram"></i> Directory Tree Visualizer</h3>
+                <div class="canvas-wrapper" id="canvas-wrapper">
+                    <svg id="tree-svg"></svg>
+                    <div id="tree-nodes"></div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Data Structure Visual Add-on -->
+    <section class="ds-visual glass-container text-center">
+        <h2><i class="fas fa-microchip text-accent"></i> Data Structure Architecture</h2>
+        <p>This implementation uniquely maps standard OS directory schemas down to mathematical Node connections utilizing Left/Right children strictly.</p>
+    </section>
+
+    <!-- Advanced Features Section -->
+    <section class="adv-features">
+        <h2>🚀 Advanced Simulator Traits</h2>
+        <ul class="adv-list">
+            <li><i class="fas fa-bolt text-accent"></i> Animated step-by-step tree traversals</li>
+            <li><i class="fas fa-moon text-accent"></i> Sleek Dark UI Mode with Glassmorphism</li>
+            <li><i class="fas fa-magic text-accent"></i> Smooth visual layout recalculations</li>
+            <li><i class="fas fa-shield-alt text-accent"></i> Robust null-check & empty state handling</li>
+        </ul>
+    </section>
+
+    <!-- Advantages & Future Scope -->
+    <section class="info-sec glass-container">
+        <div class="split-grid">
+            <div class="info-box">
+                <h2><i class="fas fa-star text-accent"></i> Advantages</h2>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> <strong>Efficient Organization:</strong> Ensures categorical sorting similar to OS structures.</li>
+                    <li><i class="fas fa-check-circle"></i> <strong>Fast Traversal:</strong> Tree mapping algorithms yield optimal recursion timings.</li>
+                    <li><i class="fas fa-check-circle"></i> <strong>Structured Data:</strong> Simplifies parent-child logic in large hierarchies.</li>
+                    <li><i class="fas fa-check-circle"></i> <strong>Real-life Mapping:</strong> Emulates fundamental logical designs of File Allocation.</li>
+                </ul>
+            </div>
+            <div class="info-box">
+                <h2><i class="fas fa-rocket text-primary"></i> Future Enhancements</h2>
+                <ul>
+                    <li><i class="fas fa-arrow-right"></i> Add simulated file nodes matching leaf criteria.</li>
+                    <li><i class="fas fa-arrow-right"></i> Integrate exact-string directory search query handlers.</li>
+                    <li><i class="fas fa-arrow-right"></i> Extend to offline GUI desktop software using Electron.</li>
+                    <li><i class="fas fa-arrow-right"></i> Sync cloud-bases arrays with responsive drag & drop APIs.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>File System Directory Simulation &copy; 2026</p>
+        <p class="tag">Hackathon Project by <strong>Nishika</strong></p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
